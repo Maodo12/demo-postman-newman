@@ -1,0 +1,21 @@
+name: Tests API avec Newman
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v3
+
+      - name: Installer Newman
+        run: npm install -g newman
+
+      - name: Lancer les tests API
+        run: newman run collection.json -e env.json --reporters cli,junit
